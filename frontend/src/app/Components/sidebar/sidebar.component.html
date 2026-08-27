@@ -1,0 +1,59 @@
+<!-- Mobile overlay backdrop -->
+<div class="sidebar-overlay" [class.show]="isSidebarOpen()" (click)="closeSidebarOnMobile()"></div>
+
+<div class="sidebar border-end sidebar-shadow" [class.collapsed]="!isSidebarOpen()">
+  <div class="list-group list-group-flush mt-2">
+    <ng-container *ngFor="let item of menuItems">
+
+      <!-- Group Header -->
+      <div
+        *ngIf="item.group && canShow(item)"
+        class="menu-header fw-bold mt-3 mb-2 px-3 small"
+      >
+        {{ item.title }}
+      </div>
+
+      <!-- Menu Item -->
+      <a
+        *ngIf="!item.group && canShow(item)"
+        [routerLink]="item.children ? null : item.link"
+        class="list-group-item list-group-item-action border-0 d-flex align-items-center justify-content-between"
+        [class.active]="!item.children && isActiveRoute(item.link)"
+        [class.has-active-child]="item.children && hasActiveChild(item)"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.link === '/pages/dashboard' }"
+        (click)="onMenuItemClick(item, $event)"
+      >
+        <div class="d-flex align-items-center">
+          <i class="eva eva-{{ item.icon }} me-3 fs-4"></i>
+          <span class="menu-title">{{ item.title }}</span>
+        </div>
+        <i
+          *ngIf="item.children"
+          class="eva eva-chevron-down-outline transition-icon"
+          [class.rotate-180]="isExpanded(item)"
+        ></i>
+      </a>
+
+      <!-- Dropdown Children with animation -->
+      <div
+        *ngIf="item.children && canShow(item)"
+        class="submenu"
+        [class.expanded]="isExpanded(item)"
+        [style.maxHeight]="isExpanded(item) ? item.children.length * 48 + 16 + 'px' : '0'"
+      >
+        <ng-container *ngFor="let child of item.children">
+          <a
+            *ngIf="canShow(child)"
+            [routerLink]="child.link"
+            routerLinkActive="active"
+            class="list-group-item list-group-item-action border-0 d-flex align-items-center ps-5 submenu-item"
+            (click)="closeSidebarOnMobile()"
+          >
+            <span class="menu-title">{{ child.title }}</span>
+          </a>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</div>
