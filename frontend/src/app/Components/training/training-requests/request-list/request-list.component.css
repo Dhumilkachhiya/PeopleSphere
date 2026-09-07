@@ -1,0 +1,354 @@
+/* Card Styling */
+:host ::ng-deep .card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-bg-basic) !important;
+  color: var(--text-color) !important;
+}
+
+/* Course Title Styling - REMOVE WHITE SPACE/BACKGROUND */
+:host ::ng-deep .course-title,
+:host ::ng-deep h1.course-title,
+:host ::ng-deep h2.course-title,
+:host ::ng-deep h3.course-title,
+:host ::ng-deep .card-title.course-title,
+:host ::ng-deep .training-title,
+:host ::ng-deep .training-title-container {
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* If the white part is a container/wrapper around the title */
+:host ::ng-deep .course-title-wrapper,
+:host ::ng-deep .title-container,
+:host ::ng-deep .header-container {
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* FIX FOR MODAL ALERT-LIGHT SPECIFICALLY - Remove white background */
+:host ::ng-deep .modal-body .alert.alert-light {
+  background-color: transparent !important;
+  border: 1px solid var(--border-basic) !important;
+}
+
+/* Target the specific alert in the review modal */
+:host ::ng-deep .modal[class*="show"] .alert.alert-light,
+:host ::ng-deep .modal-backdrop ~ .modal .alert.alert-light {
+  background-color: transparent !important;
+  border-color: var(--border-basic) !important;
+}
+
+/* Also make sure the text inside is visible */
+:host ::ng-deep .modal-body .alert.alert-light h6,
+:host ::ng-deep .modal-body .alert.alert-light .text-muted {
+  color: var(--text-color) !important;
+}
+
+/* Alternative: If you want to completely remove the alert styling */
+:host ::ng-deep .modal-body .alert.alert-light {
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 1rem !important;
+}
+
+:host ::ng-deep .modal-body .alert.alert-light .d-flex {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Form Controls */
+:host ::ng-deep input,
+:host ::ng-deep select,
+:host ::ng-deep textarea,
+:host ::ng-deep .form-control,
+:host ::ng-deep .form-select {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border-color: var(--border-basic) !important;
+}
+
+:host ::ng-deep .form-control:focus,
+:host ::ng-deep .form-select:focus {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(51, 102, 255, 0.15) !important;
+}
+
+:host ::ng-deep .form-select option {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+/* Table Styling */
+:host ::ng-deep .table {
+  color: var(--text-color) !important;
+  margin-bottom: 0;
+  background-color: transparent !important;
+}
+
+:host ::ng-deep .table thead th {
+  background-color: var(--header-bg) !important;
+  color: var(--text-hint) !important;
+  border-bottom: 1px solid var(--border-basic) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 1rem;
+  letter-spacing: 0.5px;
+}
+
+:host ::ng-deep .table-light {
+  background-color: var(--header-bg) !important;
+}
+
+:host ::ng-deep .table tbody td {
+  border-bottom: 1px solid var(--border-basic) !important;
+  padding: 1rem;
+  vertical-align: middle;
+  color: var(--text-color) !important;
+  background-color: transparent !important;
+}
+
+:host ::ng-deep .table-hover tbody tr:hover {
+  background-color: var(--hover-bg) !important;
+  color: var(--text-color) !important;
+}
+
+:host ::ng-deep .table-hover tbody tr:hover td {
+  background-color: transparent !important;
+  color: var(--text-color) !important;
+}
+
+/* Avatar */
+:host ::ng-deep .avatar-initial {
+  background-color: var(--input-bg) !important;
+  color: var(--primary-color) !important;
+  font-weight: bold;
+}
+
+/* Text Colors */
+:host ::ng-deep .text-muted {
+  color: var(--text-hint) !important;
+}
+
+h2,
+h4,
+h5,
+h6,
+.fw-semibold,
+.fw-medium {
+  color: var(--text-color);
+}
+
+p {
+  color: var(--text-hint);
+}
+
+/* Button Styling */
+:host ::ng-deep .btn-light {
+  background-color: var(--input-bg) !important;
+  border-color: var(--border-basic) !important;
+  color: var(--text-color) !important;
+}
+
+:host ::ng-deep .btn-light:hover {
+  background-color: var(--hover-bg) !important;
+  border-color: var(--primary-color) !important;
+}
+
+:host ::ng-deep .btn-outline-secondary {
+  color: var(--text-hint) !important;
+  border-color: var(--border-basic) !important;
+}
+
+:host ::ng-deep .btn-outline-secondary:hover {
+  background-color: var(--hover-bg) !important;
+  color: var(--text-color) !important;
+}
+
+/* Modal Styling */
+.modal {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+:host ::ng-deep .modal-content {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-basic) !important;
+  color: var(--text-color) !important;
+}
+
+:host ::ng-deep .modal-header {
+  border-bottom-color: var(--border-basic) !important;
+}
+
+:host ::ng-deep .modal-footer {
+  border-top-color: var(--border-basic) !important;
+}
+
+:host ::ng-deep .modal-title {
+  color: var(--text-color) !important;
+}
+
+:host ::ng-deep .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Form Labels */
+:host ::ng-deep .form-label {
+  color: var(--text-hint) !important;
+}
+
+:host ::ng-deep .form-text {
+  color: var(--text-hint) !important;
+}
+
+/* Badge styling */
+.badge {
+  font-weight: 500;
+}
+
+:host ::ng-deep .badge.bg-warning.bg-opacity-10 {
+  background-color: rgba(255, 170, 0, 0.2) !important;
+  color: var(--color-warning) !important;
+}
+
+:host ::ng-deep .badge.bg-success.bg-opacity-10 {
+  background-color: rgba(0, 214, 143, 0.2) !important;
+  color: var(--color-success) !important;
+}
+
+:host ::ng-deep .badge.bg-danger.bg-opacity-10 {
+  background-color: rgba(255, 61, 113, 0.2) !important;
+  color: var(--color-danger) !important;
+}
+
+/* Alert styling */
+:host ::ng-deep .alert-danger {
+  background-color: rgba(255, 61, 113, 0.15) !important;
+  border-color: rgba(255, 61, 113, 0.3) !important;
+  color: var(--color-danger) !important;
+}
+
+/* Stats cards */
+:host ::ng-deep .card.border-0 {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-basic) !important;
+}
+
+:host ::ng-deep .card.border-0 .h4 {
+  color: var(--text-color) !important;
+}
+
+:host ::ng-deep .card.border-0 small {
+  color: var(--text-hint) !important;
+}
+
+/* Review modal info box - THIS IS THE MAIN FIX */
+:host ::ng-deep .bg-light {
+  background-color: var(--input-bg) !important;
+}
+
+:host ::ng-deep .bg-light .text-muted {
+  color: var(--text-hint) !important;
+}
+
+/* Form check inputs */
+:host ::ng-deep .form-check-input {
+  background-color: var(--input-bg);
+  border-color: var(--border-basic);
+}
+
+:host ::ng-deep .form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+:host ::ng-deep .form-check-label {
+  color: var(--text-color);
+}
+
+/* Text colors */
+:host ::ng-deep .text-primary {
+  color: var(--color-primary) !important;
+}
+
+:host ::ng-deep .text-success {
+  color: var(--color-success) !important;
+}
+
+:host ::ng-deep .text-warning {
+  color: var(--color-warning) !important;
+}
+
+:host ::ng-deep .text-danger {
+  color: var(--color-danger) !important;
+}
+
+/* Tooltip styling */
+[data-bs-toggle="tooltip"] {
+  cursor: pointer;
+}
+
+.tooltip {
+  font-size: 0.875rem;
+}
+
+/* Ensure tooltips work with text truncation */
+.text-truncate {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Status badge styling - consistent with Enrollments */
+:host ::ng-deep .badge.status-pending {
+  background-color: rgba(255, 170, 0, 0.2) !important;
+  color: var(--color-warning) !important;
+}
+
+:host ::ng-deep .badge.status-approved {
+  background-color: rgba(0, 214, 143, 0.2) !important;
+  color: var(--color-success) !important;
+}
+
+:host ::ng-deep .badge.status-rejected {
+  background-color: rgba(255, 61, 113, 0.2) !important;
+  color: var(--color-danger) !important;
+}
+
+:host ::ng-deep .badge.status-enrolled {
+  background-color: rgba(0, 149, 255, 0.2) !important;
+  color: var(--color-info) !important;
+}
+
+:host ::ng-deep .badge.status-completed {
+  background-color: rgba(0, 214, 143, 0.2) !important;
+  color: var(--color-success) !important;
+}
+
+:host ::ng-deep .badge.status-cancelled {
+  background-color: rgba(143, 155, 179, 0.2) !important;
+  color: var(--text-hint) !important;
+}
+
+/* Consistent button spacing */
+:host ::ng-deep .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+:host ::ng-deep .me-1 {
+  margin-right: 0.25rem !important;
+}
+
+:host ::ng-deep .d-flex.gap-1 {
+  gap: 0.25rem;
+}

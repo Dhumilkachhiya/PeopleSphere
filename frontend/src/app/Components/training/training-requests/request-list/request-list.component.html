@@ -1,0 +1,285 @@
+<div class="container-fluid py-4">
+  <!-- Header (Removed New Request Button) -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">Training Requests</h2>
+      <p class="text-muted mb-0">Review and manage training requests from employees</p>
+    </div>
+    <!-- Removed the "New Request" button -->
+  </div>
+
+  <!-- Filters -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Filter by Status</label>
+          <select class="form-select" [(ngModel)]="statusFilter" (ngModelChange)="onStatusFilterChange()">
+            <option [ngValue]="null">-- All Statuses --</option>
+            <option [ngValue]="TrainingRequestStatus.Pending">Pending</option>
+            <option [ngValue]="TrainingRequestStatus.Approved">Approved</option>
+            <option [ngValue]="TrainingRequestStatus.Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-outline-secondary" (click)="clearFilter()" [disabled]="statusFilter === null">
+            <i class="eva eva-close-outline me-1"></i>
+            Clear Filter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="card">
+    <div class="card-body text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-3 mb-0 text-muted">Loading training requests...</p>
+    </div>
+  </div>
+  }
+
+  <!-- Error State -->
+  @if (error && !isLoading) {
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="eva eva-alert-circle-outline me-2 fs-4"></i>
+    <div>{{ error }}</div>
+    <button class="btn btn-sm btn-outline-danger ms-auto" (click)="loadRequests()">
+      <i class="eva eva-refresh-outline me-1"></i>Retry
+    </button>
+  </div>
+  }
+
+  <!-- Requests Table -->
+  @if (!isLoading && !error) {
+  <div class="card">
+    <div class="card-body p-0">
+      @if (requests.length === 0) {
+      <div class="text-center py-5">
+        <i class="eva eva-file-text-outline fs-1 text-muted"></i>
+        <p class="mt-3 mb-0 text-muted">No training requests found.</p>
+      </div>
+      } @else {
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-4">Employee</th>
+              <th>Course</th>
+              <th>Status</th>
+              <th>Request Date</th>
+              <th>Reviewed By</th>
+              <th>Employee Note</th>
+              <th>Manager Note</th>
+              <th class="text-end pe-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (request of requests; track request.id) {
+            <tr>
+              <td class="ps-4">
+                <div class="d-flex align-items-center">
+                  <div
+                    class="avatar-initial rounded-circle me-3 d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary"
+                    style="width: 40px; height: 40px">
+                    <i class="eva eva-person-outline"></i>
+                  </div>
+                  <div>
+                    <div class="fw-semibold">{{ request.employeeName }}</div>
+                    <small class="text-muted">ID: {{ request.employeeId }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="fw-medium">{{ request.courseTitle }}</div>
+              </td>
+              <td>
+                <span class="badge {{ getStatusBadgeClass(request.status) }}">
+                  <i class="eva {{ getStatusIcon(request.status) }} me-1"></i>
+                  {{ getStatusText(request.status) }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted">{{ formatDate(request.requestDate) }}</span>
+              </td>
+              <td>
+                @if (request.managerName) {
+                <div>
+                  <span class="fw-medium">{{ request.managerName }}</span>
+                  <br />
+                  <small class="text-muted">{{ formatDate(request.reviewedAt) }}</small>
+                </div>
+                } @else {
+                <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                @if (request.employeeNote) {
+                <span class="text-muted text-truncate d-inline-block" style="max-width: 150px"
+                  [title]="request.employeeNote" data-bs-toggle="tooltip" data-bs-placement="top">
+                  {{ request.employeeNote }}
+                </span>
+                } @else {
+                <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                @if (request.managerNote) {
+                <span class="text-muted text-truncate d-inline-block" style="max-width: 150px"
+                  [title]="request.managerNote" data-bs-toggle="tooltip" data-bs-placement="top">
+                  {{ request.managerNote }}
+                </span>
+                } @else {
+                <span class="text-muted">-</span>
+                }
+              </td>
+              <td class="text-end pe-4">
+                @if (isPending(request.status)) {
+                <div class="d-flex gap-1 justify-content-end">
+                  <!-- Approve Button (Icon only - matches Enrollments style) -->
+                  <button class="btn btn-sm btn-light text-success me-1" title="Approve Request"
+                    (click)="openReviewModal(request, true)">
+                    <i class="eva eva-checkmark-circle-2-outline"></i>
+                  </button>
+
+                  <!-- Reject Button (Icon only - matches Enrollments style) -->
+                  <button class="btn btn-sm btn-light text-danger" title="Reject Request"
+                    (click)="openReviewModal(request, false)">
+                    <i class="eva eva-close-circle-outline"></i>
+                  </button>
+                </div>
+                } @else {
+                <span class="text-muted small">Reviewed</span>
+                }
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="h4 mb-1 text-primary">{{ requests.length }}</div>
+          <small class="text-muted">Total Requests</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="h4 mb-1 text-warning">{{ getPendingCount() }}</div>
+          <small class="text-muted">Pending</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="h4 mb-1 text-success">{{ getApprovedCount() }}</div>
+          <small class="text-muted">Approved</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="h4 mb-1 text-danger">{{ getRejectedCount() }}</div>
+          <small class="text-muted">Rejected</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+
+<!-- Review Modal -->
+@if (showReviewModal) {
+<div class="modal-backdrop fade show"></div>
+<div class="modal show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="eva {{ reviewApproved ? 'eva-checkmark-square-outline' : 'eva-close-square-outline' }} me-2"></i>
+          {{ reviewApproved ? 'Approve' : 'Reject' }} Training Request
+        </h5>
+        <button type="button" class="btn-close" (click)="closeReviewModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Simple summary -->
+        <div class="alert alert-light mb-4">
+          <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+              <div
+                class="avatar-initial rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center"
+                style="width: 50px; height: 50px;">
+                <i class="eva eva-person-outline"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="mb-1">{{ reviewRequest?.employeeName }}</h6>
+              <p class="mb-0 text-muted small">{{ reviewRequest?.courseTitle }}</p>
+              @if (reviewRequest?.employeeNote) {
+              <p class="mb-0 mt-2 small">
+                <strong>Employee note:</strong> {{ reviewRequest?.employeeNote }}
+              </p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision confirmation -->
+        <div class="alert {{ reviewApproved ? 'alert-success' : 'alert-danger' }} mb-4">
+          <div class="d-flex align-items-center">
+            <i
+              class="eva {{ reviewApproved ? 'eva-checkmark-circle-2-outline' : 'eva-close-circle-outline' }} me-2 fs-4"></i>
+            <div>
+              <strong>This request will be {{ reviewApproved ? 'approved' : 'rejected' }}</strong>
+              <div class="small mt-1">Status will change from Pending to {{ reviewApproved ? 'Approved' : 'Rejected' }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manager note input -->
+        <div class="mb-3">
+          <label class="form-label fw-medium">Add a note (Optional)</label>
+          <textarea class="form-control" [(ngModel)]="reviewNote" rows="3"
+            placeholder="Add a note explaining your decision..." [class.border-success]="reviewApproved"
+            [class.border-danger]="!reviewApproved"></textarea>
+          <div class="form-text small text-muted">
+            This note will be visible to the employee. Leave empty if no note needed.
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="closeReviewModal()" [disabled]="isSaving">
+          Cancel
+        </button>
+        <button type="button" class="btn {{ reviewApproved ? 'btn-success' : 'btn-danger' }} d-flex align-items-center"
+          (click)="submitReview()" [disabled]="isSaving">
+          @if (isSaving) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+          Processing... } @else {
+          <i class="eva {{ reviewApproved ? 'eva-checkmark-circle-outline' : 'eva-close-circle-outline' }} me-2"></i>
+          {{ reviewApproved ? 'Approve Request' : 'Reject Request' }}
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}
