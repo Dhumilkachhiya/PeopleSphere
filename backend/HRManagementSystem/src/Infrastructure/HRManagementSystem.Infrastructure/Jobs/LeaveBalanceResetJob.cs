@@ -1,4 +1,3 @@
-using Hangfire;
 using HRManagementSystem.Application.DTOs.Email;
 using HRManagementSystem.Application.DTOs.Notification;
 using HRManagementSystem.Application.Interfaces;
@@ -19,7 +18,7 @@ public class LeaveBalanceResetJob(
     ILeaveBalanceService leaveBalanceService,
     INotificationService notificationService,
     IEmailService emailService,
-    IBackgroundJobClient backgroundJobClient,
+    IBackgroundJobService backgroundJobClient,
     ILogger<LeaveBalanceResetJob> logger) : ILeaveBalanceResetJob
 {
     /// <inheritdoc />

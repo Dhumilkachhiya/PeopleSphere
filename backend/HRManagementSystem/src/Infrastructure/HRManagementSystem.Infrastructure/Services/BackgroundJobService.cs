@@ -1,107 +1,60 @@
 using System.Linq.Expressions;
-using Hangfire;
 using HRManagementSystem.Application.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace HRManagementSystem.Infrastructure.Services;
 
 /// <summary>
-/// Implementation of IBackgroundJobService using Hangfire.
-/// Provides a clean abstraction over Hangfire's job scheduling capabilities.
+/// Local no-op implementation of IBackgroundJobService when Hangfire is disabled.
 /// </summary>
-public class BackgroundJobService : IBackgroundJobService
+public class BackgroundJobService(ILogger<BackgroundJobService> logger) : IBackgroundJobService
 {
-    private readonly IBackgroundJobClient _backgroundJobClient;
-    private readonly IRecurringJobManager _recurringJobManager;
-
-    public BackgroundJobService(
-        IBackgroundJobClient backgroundJobClient,
-        IRecurringJobManager recurringJobManager)
-    {
-        _backgroundJobClient = backgroundJobClient;
-        _recurringJobManager = recurringJobManager;
-    }
-
-    /// <inheritdoc />
     public string Enqueue(Expression<Action> methodCall)
     {
-        return _backgroundJobClient.Enqueue(methodCall);
+        logger.LogDebug("Background job skipped (local stub mode): {Method}", methodCall);
+        return Guid.NewGuid().ToString("N");
     }
 
-    /// <inheritdoc />
     public string Enqueue<T>(Expression<Action<T>> methodCall)
     {
-        return _backgroundJobClient.Enqueue(methodCall);
+        logger.LogDebug("Background job skipped (local stub mode): {Service} -> {Method}", typeof(T).Name, methodCall);
+        return Guid.NewGuid().ToString("N");
     }
 
-    /// <inheritdoc />
     public string Enqueue<T>(Expression<Func<T, Task>> methodCall)
     {
-        return _backgroundJobClient.Enqueue(methodCall);
+        logger.LogDebug("Background job skipped (local stub mode): {Service} -> {Method}", typeof(T).Name, methodCall);
+        return Guid.NewGuid().ToString("N");
     }
 
-    /// <inheritdoc />
-    public string Schedule(Expression<Action> methodCall, TimeSpan delay)
-    {
-        return _backgroundJobClient.Schedule(methodCall, delay);
-    }
+    public string Schedule(Expression<Action> methodCall, TimeSpan delay) => Enqueue(methodCall);
 
-    /// <inheritdoc />
-    public string Schedule<T>(Expression<Action<T>> methodCall, TimeSpan delay)
-    {
-        return _backgroundJobClient.Schedule(methodCall, delay);
-    }
+    public string Schedule<T>(Expression<Action<T>> methodCall, TimeSpan delay) => Enqueue(methodCall);
 
-    /// <inheritdoc />
-    public string Schedule<T>(Expression<Func<T, Task>> methodCall, TimeSpan delay)
-    {
-        return _backgroundJobClient.Schedule(methodCall, delay);
-    }
+    public string Schedule<T>(Expression<Func<T, Task>> methodCall, TimeSpan delay) => Enqueue(methodCall);
 
-    /// <inheritdoc />
-    public string Schedule<T>(Expression<Func<T, Task>> methodCall, DateTimeOffset enqueueAt)
-    {
-        return _backgroundJobClient.Schedule(methodCall, enqueueAt);
-    }
+    public string Schedule<T>(Expression<Func<T, Task>> methodCall, DateTimeOffset enqueueAt) => Enqueue(methodCall);
 
-    /// <inheritdoc />
     public void AddOrUpdateRecurringJob(string recurringJobId, Expression<Action> methodCall, string cronExpression)
     {
-        _recurringJobManager.AddOrUpdate(recurringJobId, methodCall, cronExpression);
+        logger.LogDebug("Recurring job skipped (local stub mode): {JobId}", recurringJobId);
     }
 
-    /// <inheritdoc />
     public void AddOrUpdateRecurringJob<T>(string recurringJobId, Expression<Action<T>> methodCall, string cronExpression)
     {
-        _recurringJobManager.AddOrUpdate(recurringJobId, methodCall, cronExpression);
+        logger.LogDebug("Recurring job skipped (local stub mode): {JobId}", recurringJobId);
     }
 
-    /// <inheritdoc />
     public void AddOrUpdateRecurringJob<T>(string recurringJobId, Expression<Func<T, Task>> methodCall, string cronExpression)
     {
-        _recurringJobManager.AddOrUpdate(recurringJobId, methodCall, cronExpression);
+        logger.LogDebug("Recurring job skipped (local stub mode): {JobId}", recurringJobId);
     }
 
-    /// <inheritdoc />
-    public void RemoveRecurringJob(string recurringJobId)
-    {
-        _recurringJobManager.RemoveIfExists(recurringJobId);
-    }
+    public void RemoveRecurringJob(string recurringJobId) { }
 
-    /// <inheritdoc />
-    public void TriggerRecurringJob(string recurringJobId)
-    {
-        _recurringJobManager.Trigger(recurringJobId);
-    }
+    public void TriggerRecurringJob(string recurringJobId) { }
 
-    /// <inheritdoc />
-    public bool Delete(string jobId)
-    {
-        return _backgroundJobClient.Delete(jobId);
-    }
+    public bool Delete(string jobId) => true;
 
-    /// <inheritdoc />
-    public string ContinueWith<T>(string parentJobId, Expression<Func<T, Task>> methodCall)
-    {
-        return _backgroundJobClient.ContinueJobWith(parentJobId, methodCall);
-    }
+    public string ContinueWith<T>(string parentJobId, Expression<Func<T, Task>> methodCall) => Enqueue(methodCall);
 }

@@ -1,4 +1,3 @@
-using Hangfire;
 using HRManagementSystem.Application.DTOs.Notification;
 using HRManagementSystem.Application.Interfaces;
 using HRManagementSystem.Domain.Entities;
@@ -16,7 +15,7 @@ public class PayslipGenerationJob(
     IUnitOfWork unitOfWork,
     IPayslipService payslipService,
     INotificationService notificationService,
-    IBackgroundJobClient backgroundJobClient,
+    IBackgroundJobService backgroundJobClient,
     ILogger<PayslipGenerationJob> logger) : IPayslipGenerationJob
 {
     /// <inheritdoc />
