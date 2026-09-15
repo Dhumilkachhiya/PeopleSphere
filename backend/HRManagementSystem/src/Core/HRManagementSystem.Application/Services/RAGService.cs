@@ -3,7 +3,6 @@ using HRManagementSystem.Application.DTOs.Chat;
 using HRManagementSystem.Application.Interfaces;
 using HRManagementSystem.Domain.Entities;
 using HRManagementSystem.Domain.Interfaces;
-using MongoDB.Bson;
 
 namespace HRManagementSystem.Application.Services;
 
@@ -69,12 +68,12 @@ public class RAGService(
                 return new Response<bool>(false, embeddingResponse.ErrorMessage ?? "Failed to generate embedding", true);
             }
 
-            var document = new BsonDocument
+            var document = new VectorDocument
             {
-                { "entityType", entityType },
-                { "text", text },
-                { "embedding", new BsonArray(embeddingResponse.Data) },
-                { "createdAt", DateTime.UtcNow }
+                EntityType = entityType,
+                Text = text,
+                Embedding = embeddingResponse.Data,
+                CreatedAt = DateTime.UtcNow
             };
 
             await mongoDBVectorService.InsertDocumentAsync(document, cancellationToken);
@@ -119,7 +118,7 @@ public class RAGService(
 
     private async Task<string> GetSimilarContextAsync(List<float> promptEmbedding, CancellationToken cancellationToken)
     {
-        List<BsonDocument> allDocuments = await mongoDBVectorService.GetAllDocumentsAsync(cancellationToken);
+        List<VectorDocument> allDocuments = await mongoDBVectorService.GetAllDocumentsAsync(cancellationToken);
 
         if (allDocuments.Count == 0)
         {
@@ -127,18 +126,11 @@ public class RAGService(
         }
 
         var contextList = allDocuments
+            .Where(doc => doc.Embedding.Count > 0)
             .Select(doc => new
             {
-                Text = doc.Contains("text") ? doc["text"].AsString : string.Empty,
-                Embedding = doc.Contains("embedding")
-                    ? doc["embedding"].AsBsonArray.Select(x => (float)x.AsDouble).ToArray()
-                    : []
-            })
-            .Where(e => e.Embedding.Length > 0)
-            .Select(e => new
-            {
-                e.Text,
-                Similarity = CosineSimilarity(promptEmbedding.ToArray(), e.Embedding)
+                doc.Text,
+                Similarity = CosineSimilarity(promptEmbedding.ToArray(), doc.Embedding.ToArray())
             })
             .OrderByDescending(e => e.Similarity)
             .Take(5)

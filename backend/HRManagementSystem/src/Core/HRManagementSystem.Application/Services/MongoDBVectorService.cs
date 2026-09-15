@@ -1,37 +1,32 @@
+using System.Collections.Concurrent;
 using HRManagementSystem.Application.Interfaces;
-using Microsoft.Extensions.Configuration;
-using MongoDB.Bson;
-using MongoDB.Driver;
 
 namespace HRManagementSystem.Application.Services;
 
+/// <summary>
+/// Thread-safe in-memory vector store used when MongoDB is not configured locally.
+/// </summary>
 public class MongoDBVectorService : IMongoDBVectorService
 {
-    private readonly IMongoCollection<BsonDocument> _collection;
+    private readonly ConcurrentBag<VectorDocument> _documents = [];
 
-    public MongoDBVectorService(IConfiguration configuration)
+    public Task InsertDocumentAsync(VectorDocument document, CancellationToken cancellationToken = default)
     {
-        string connectionString = configuration["MongoDBSettings:ConnectionString"] ?? throw new ArgumentNullException("MongoDBSettings:ConnectionString");
-        string databaseName = configuration["MongoDBSettings:DatabaseName"] ?? throw new ArgumentNullException("MongoDBSettings:DatabaseName");
-        string collectionName = configuration["MongoDBSettings:CollectionName"] ?? throw new ArgumentNullException("MongoDBSettings:CollectionName");
-
-        var client = new MongoClient(connectionString);
-        IMongoDatabase database = client.GetDatabase(databaseName);
-        _collection = database.GetCollection<BsonDocument>(collectionName);
+        cancellationToken.ThrowIfCancellationRequested();
+        _documents.Add(document);
+        return Task.CompletedTask;
     }
 
-    public async Task InsertDocumentAsync(BsonDocument document, CancellationToken cancellationToken = default)
+    public Task<List<VectorDocument>> GetAllDocumentsAsync(CancellationToken cancellationToken = default)
     {
-        await _collection.InsertOneAsync(document, cancellationToken: cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(_documents.ToList());
     }
 
-    public async Task<List<BsonDocument>> GetAllDocumentsAsync(CancellationToken cancellationToken = default)
+    public Task DeleteAllDocumentsAsync(CancellationToken cancellationToken = default)
     {
-        return await _collection.Find(new BsonDocument()).ToListAsync(cancellationToken);
-    }
-
-    public async Task DeleteAllDocumentsAsync(CancellationToken cancellationToken = default)
-    {
-        await _collection.DeleteManyAsync(new BsonDocument(), cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        _documents.Clear();
+        return Task.CompletedTask;
     }
 }
