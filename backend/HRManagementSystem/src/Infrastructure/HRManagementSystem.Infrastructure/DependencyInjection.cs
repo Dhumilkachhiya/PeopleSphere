@@ -1,5 +1,3 @@
-using Hangfire;
-using Hangfire.SqlServer;
 using HRManagementSystem.Domain.Interfaces.LeaveRepository;
 using HRManagementSystem.Infrastructure.Repositories.ILeaveRepository;
 using HRManagementSystem.Infrastructure.Common;
@@ -14,9 +12,9 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // Add DbContext
+        // Add DbContext (SQLite for zero-setup local run)
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+            options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
 
         // Identity
         services.AddIdentity<ApplicationUser, ApplicationRole>()
@@ -66,11 +64,8 @@ public static class DependencyInjection
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
         services.AddScoped<IDesignationRepository, DesignationRepository>();
-        // Use stub face recognition service (native Dlib not available on Linux)
-        // To enable real face recognition, install native libraries and use FaceRecognitionService
-        //services.AddScoped<IFaceRecognitionService, StubFaceRecognitionService>();
-
-        services.AddScoped<IFaceRecognitionService, FaceRecognitionService>(); // Uncomment to use real service
+        // Use stub face recognition service for local development without Dlib models
+        services.AddScoped<IFaceRecognitionService, StubFaceRecognitionService>();
 
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
@@ -106,31 +101,7 @@ public static class DependencyInjection
         // Register Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-        // Configure Hangfire with SQL Server storage
-        string? connectionString = configuration.GetConnectionString("DefaultConnection");
-        services.AddHangfire(config => config
-            .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
-            .UseSimpleAssemblyNameTypeSerializer()
-            .UseRecommendedSerializerSettings()
-            .UseSqlServerStorage(connectionString, new SqlServerStorageOptions
-            {
-                CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
-                SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
-                QueuePollInterval = TimeSpan.Zero,
-                UseRecommendedIsolationLevel = true,
-                DisableGlobalLocks = true,
-                PrepareSchemaIfNecessary = true,
-                SchemaName = "Hangfire"
-            }));
-
-        // Add Hangfire server for processing jobs
-        services.AddHangfireServer(options =>
-        {
-            options.WorkerCount = Environment.ProcessorCount * 2;
-            options.Queues = new[] { "critical", "default", "low" };
-        });
-
-        // Register Background Job Service
+        // Register Background Job Service (local stub mode without Hangfire SQL Server storage)
         services.AddScoped<IBackgroundJobService, BackgroundJobService>();
 
         // Register Background Jobs
