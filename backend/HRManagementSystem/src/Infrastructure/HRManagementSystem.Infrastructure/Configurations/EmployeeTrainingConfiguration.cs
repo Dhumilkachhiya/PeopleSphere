@@ -1,4 +1,4 @@
-﻿namespace HRManagementSystem.Infrastructure.Configurations;
+namespace HRManagementSystem.Infrastructure.Configurations;
 public class EmployeeTrainingConfiguration : IEntityTypeConfiguration<EmployeeTraining>
 {
     public void Configure(EntityTypeBuilder<EmployeeTraining> builder)
@@ -16,7 +16,7 @@ public class EmployeeTrainingConfiguration : IEntityTypeConfiguration<EmployeeTr
                .HasForeignKey(et => et.TrainingCourseId);
 
         builder.Property(et => et.EnrollmentDate)
-                .HasDefaultValueSql("GETDATE()");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
         builder.Property(et => et.CompletionDate)
        .IsRequired(false);

@@ -1,4 +1,4 @@
-﻿namespace HRManagementSystem.Infrastructure.Configurations;
+namespace HRManagementSystem.Infrastructure.Configurations;
 
 public class TrainingRequestConfiguration : IEntityTypeConfiguration<TrainingRequest>
 {
@@ -14,7 +14,7 @@ public class TrainingRequestConfiguration : IEntityTypeConfiguration<TrainingReq
                .IsRequired();
 
         builder.Property(r => r.RequestDate)
-               .HasDefaultValueSql("GETDATE()");
+               .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
         builder.Property(r => r.ManagerNote)
                .HasMaxLength(1000)
