@@ -1,9 +1,9 @@
-using FaceRecognitionDotNet; // Disabled - requires native Dlib libraries for Linux
 using HRManagementSystem.Application.Services;
-using HRManagementSystem.WebApi.Extensions;
-using HRManagementSystem.WebApi.Middleware;
+using HRManagementSystem.Infrastructure.Data;
 using HRManagementSystem.Infrastructure.Data.Seeds;
+using HRManagementSystem.WebApi.Middleware;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using QuestPDF.Infrastructure;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -44,15 +44,6 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// TODO: Face recognition disabled - requires native Dlib libraries for Linux
-// To enable, install: sudo apt-get install libdlib-dev libopenblas-dev liblapack-dev
-var modelPath = Path.Combine(builder.Environment.ContentRootPath, "models");
-Console.WriteLine($"Loading face models from: {modelPath}");
-builder.Services.AddSingleton(sp =>
-{
-    return FaceRecognition.Create(modelPath);
-});
-
 builder.Services.AddScoped<IAccountService, AccountService>();
 // Add Application and Infrastructure layers
 builder.Services.AddApplication();
@@ -74,23 +65,23 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-// Configure Hangfire Dashboard and register recurring jobs
-app.UseHangfireDashboardWithConfig();
+else
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("AllowAngular");
-
-app.UseHttpsRedirection();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await dbContext.Database.MigrateAsync();
+
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
     await RoleSeedData.SeedRolesAsync(roleManager);
 }
-// Register recurring background jobs
-app.RegisterHangfireRecurringJobs();
 
 await app.RunAsync();
