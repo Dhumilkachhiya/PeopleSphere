@@ -1,4 +1,4 @@
-﻿using HRManagementSystem.Application.DTOs.Report;
+using HRManagementSystem.Application.DTOs.Report;
 
 namespace HRManagementSystem.Infrastructure.Repositories;
 
@@ -42,51 +42,64 @@ public class ReportingRepository(ApplicationDbContext _context) : IReportingRepo
 
     public async Task<decimal> GetTotalPayrollThisMonthAsync(int year, int month, CancellationToken cancellationToken = default)
     {
-        return await _context.Payslips
+        var payslips = await _context.Payslips
             .Where(p => p.GeneratedAt.Year == year && p.GeneratedAt.Month == month)
-            .SumAsync(p => p.NetSalary + p.TotalAllowances - p.TotalDeductions, cancellationToken);
+            .Select(p => new { p.NetSalary, p.TotalAllowances, p.TotalDeductions })
+            .ToListAsync(cancellationToken);
+
+        return payslips.Sum(p => p.NetSalary + p.TotalAllowances - p.TotalDeductions);
     }
 
     public async Task<IEnumerable<MonthlyPayrollSummaryDto>> GetPayrollTrendAsync(int year, CancellationToken cancellationToken = default)
     {
-        return await _context.Payslips
+        var payslips = await _context.Payslips
             .Where(p => p.GeneratedAt.Year == year)
-            .GroupBy(p => p.GeneratedAt.Month)
+            .Select(p => new { p.GeneratedAt.Month, p.NetSalary, p.TotalAllowances, p.TotalDeductions })
+            .ToListAsync(cancellationToken);
+
+        return payslips
+            .GroupBy(p => p.Month)
             .Select(g => new MonthlyPayrollSummaryDto
             {
                 Month = g.Key,
                 TotalPayroll = g.Sum(p => p.NetSalary + p.TotalAllowances - p.TotalDeductions)
             })
             .OrderBy(x => x.Month)
-            .ToListAsync(cancellationToken);
+            .ToList();
     }
 
     public async Task<IDictionary<string, decimal>> GetAllowanceCostBreakdownAsync(
         int month, int year, CancellationToken cancellationToken = default)
     {
-        return await _context.Allowances
+        var items = await _context.Allowances
             .Select(a => new
             {
                 a.Name,
-                Total = a.EmployeeAllowances
-                            .Where(ea => ea.Employee.Payslips.Any(p => p.Month == month && p.Year == year))
-                            .Sum(ea => (decimal?)ea.Amount) ?? 0m
+                Amounts = a.EmployeeAllowances
+                    .Where(ea => ea.Employee.Payslips.Any(p => p.Month == month && p.Year == year))
+                    .Select(ea => ea.Amount ?? 0m)
+                    .ToList()
             })
-            .ToDictionaryAsync(x => x.Name, x => x.Total, cancellationToken);
+            .ToListAsync(cancellationToken);
+
+        return items.ToDictionary(x => x.Name, x => x.Amounts.Sum());
     }
 
     public async Task<IDictionary<string, decimal>> GetDeductionCostBreakdownAsync(
         int month, int year, CancellationToken cancellationToken = default)
     {
-        return await _context.Deductions
+        var items = await _context.Deductions
             .Select(d => new
             {
                 d.Name,
-                Total = d.EmployeeDeductions
-                            .Where(ed => ed.Employee.Payslips.Any(p => p.Month == month && p.Year == year))
-                            .Sum(ed => (decimal?)ed.Amount) ?? 0m
+                Amounts = d.EmployeeDeductions
+                    .Where(ed => ed.Employee.Payslips.Any(p => p.Month == month && p.Year == year))
+                    .Select(ed => ed.Amount ?? 0m)
+                    .ToList()
             })
-            .ToDictionaryAsync(x => x.Name, x => x.Total, cancellationToken);
+            .ToListAsync(cancellationToken);
+
+        return items.ToDictionary(x => x.Name, x => x.Amounts.Sum());
     }
 
 
@@ -132,30 +145,34 @@ public class ReportingRepository(ApplicationDbContext _context) : IReportingRepo
 
     public async Task<double> GetAverageApplicationReviewTimeAsync(CancellationToken cancellationToken = default)
     {
-        var avg = await _context.JobApplications
+        var dates = await _context.JobApplications
             .Where(a => a.ReviewedDate != null)
-            .AverageAsync(
-                a => (double?)EF.Functions.DateDiffDay(a.ApplicationDate, a.ReviewedDate),
-                cancellationToken
-            );
+            .Select(a => new { a.ApplicationDate, ReviewedDate = a.ReviewedDate!.Value })
+            .ToListAsync(cancellationToken);
 
-        return avg ?? 0; 
+        return dates.Count == 0
+            ? 0
+            : dates.Average(a => (a.ReviewedDate - a.ApplicationDate).TotalDays);
     }
 
 
     public async Task<SalaryComparisonResultDto> GetSalaryComparisonAsync(CancellationToken cancellationToken = default)
     {
-        var result = await _context.JobApplications
+        var salaries = await _context.JobApplications
             .Where(a => a.OfferedSalary != null)
-            .GroupBy(a => 1)
-            .Select(g => new SalaryComparisonResultDto
-            {
-                AverageExpectedSalary = (decimal)g.Average(a => a.ExpectedSalary),
-                AverageOfferedSalary = g.Average(a => a.OfferedSalary ?? 0)
-            })
-            .FirstOrDefaultAsync(cancellationToken);
+            .Select(a => new { a.ExpectedSalary, OfferedSalary = a.OfferedSalary ?? 0m })
+            .ToListAsync(cancellationToken);
 
-        return result ?? new SalaryComparisonResultDto();
+        if (salaries.Count == 0)
+        {
+            return new SalaryComparisonResultDto();
+        }
+
+        return new SalaryComparisonResultDto
+        {
+            AverageExpectedSalary = (decimal)salaries.Average(a => a.ExpectedSalary),
+            AverageOfferedSalary = salaries.Average(a => a.OfferedSalary)
+        };
     }
 
 
@@ -209,14 +226,14 @@ public class ReportingRepository(ApplicationDbContext _context) : IReportingRepo
 
     public async Task<double> GetAverageLeaveApprovalTimeAsync(CancellationToken cancellationToken = default)
     {
-        var avg = await _context.LeaveRequests
+        var dates = await _context.LeaveRequests
             .Where(l => l.ReviewedAt != null)
-            .AverageAsync(
-                l => (double?)EF.Functions.DateDiffDay(l.CreatedAt, l.ReviewedAt),
-                cancellationToken
-            );
+            .Select(l => new { l.CreatedAt, ReviewedAt = l.ReviewedAt!.Value })
+            .ToListAsync(cancellationToken);
 
-        return avg ?? 0; 
+        return dates.Count == 0
+            ? 0
+            : dates.Average(l => (l.ReviewedAt - l.CreatedAt).TotalDays);
     }
 
 
@@ -235,12 +252,12 @@ public class ReportingRepository(ApplicationDbContext _context) : IReportingRepo
 
         // Payroll metrics
         kpi.TotalPayroll = await GetTotalPayrollThisMonthAsync(year, month, cancellationToken);
-        kpi.TotalAllowances = await _context.Payslips
+        var payslipAmounts = await _context.Payslips
             .Where(p => p.Year == year && p.Month == month)
-            .SumAsync(p => p.TotalAllowances, cancellationToken);
-        kpi.TotalDeductions = await _context.Payslips
-            .Where(p => p.Year == year && p.Month == month)
-            .SumAsync(p => p.TotalDeductions, cancellationToken);
+            .Select(p => new { p.TotalAllowances, p.TotalDeductions })
+            .ToListAsync(cancellationToken);
+        kpi.TotalAllowances = payslipAmounts.Sum(p => p.TotalAllowances);
+        kpi.TotalDeductions = payslipAmounts.Sum(p => p.TotalDeductions);
 
         // Job postings
         kpi.ActiveJobPostings = await GetActiveJobPostingsAsync(cancellationToken);

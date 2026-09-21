@@ -1,4 +1,4 @@
-﻿namespace HRManagementSystem.Infrastructure.Repositories;
+namespace HRManagementSystem.Infrastructure.Repositories;
 
 public class EmployeeDeductionRepository(ApplicationDbContext _context)
     : Repository<EmployeeDeduction>(_context), IEmployeeDeductionRepository
@@ -13,9 +13,12 @@ public class EmployeeDeductionRepository(ApplicationDbContext _context)
 
     public async Task<decimal> GetTotalDeductionsByEmployeeIdAsync(int employeeId, CancellationToken cancellationToken = default)
     {
-        return await _dbSet
+        List<decimal?> amounts = await _dbSet
             .Where(ed => ed.EmployeeId == employeeId)
-            .SumAsync(ed => ed.Amount ?? 0m, cancellationToken);
+            .Select(ed => ed.Amount)
+            .ToListAsync(cancellationToken);
+
+        return amounts.Sum(d => d ?? 0m);
     }
 
     public async Task<EmployeeDeduction?> GetByCompositeKeyAsync(int employeeId, int deductionId, CancellationToken cancellationToken = default)

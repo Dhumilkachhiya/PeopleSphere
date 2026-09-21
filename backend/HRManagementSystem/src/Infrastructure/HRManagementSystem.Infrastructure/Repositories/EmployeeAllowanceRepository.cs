@@ -1,4 +1,4 @@
-﻿namespace HRManagementSystem.Infrastructure.Repositories;
+namespace HRManagementSystem.Infrastructure.Repositories;
 
 public class EmployeeAllowanceRepository(ApplicationDbContext _context) : Repository<EmployeeAllowance>(_context), IEmployeeAllowanceRepository
 {
@@ -12,9 +12,12 @@ public class EmployeeAllowanceRepository(ApplicationDbContext _context) : Reposi
 
     public async Task<decimal> GetTotalAllowancesByEmployeeIdAsync(int employeeId, CancellationToken cancellationToken = default)
     {
-        return await _dbSet
+        List<decimal?> amounts = await _dbSet
             .Where(ea => ea.EmployeeId == employeeId)
-            .SumAsync(ea => ea.Amount ?? 0m, cancellationToken);
+            .Select(ea => ea.Amount)
+            .ToListAsync(cancellationToken);
+
+        return amounts.Sum(a => a ?? 0m);
     }
 
     public async Task<EmployeeAllowance?> GetByCompositeKeyAsync(int employeeId, int allowanceId, CancellationToken cancellationToken = default)
