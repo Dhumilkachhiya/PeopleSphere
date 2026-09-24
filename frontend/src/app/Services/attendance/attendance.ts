@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class Attendance {
-  private apiUrl = 'https://localhost:7005/api/Attendance'; // Backend API URL
+  private apiUrl = 'http://localhost:5093/api/Attendance'; // Backend API URL
   constructor(private http: HttpClient) {}
   checkIn(employeeId: number, file: File): Observable<any> {
     const formData = new FormData();

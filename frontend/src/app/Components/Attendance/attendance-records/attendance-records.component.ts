@@ -102,7 +102,7 @@ import { ApiResponse } from '../../../models/api-response';
 export class AttendanceRecordsComponent implements OnInit {
     private http = inject(HttpClient);
     private employeeService = inject(EmployeeService);
-    private apiUrl = 'https://localhost:7005/api/Attendance';
+    private apiUrl = 'http://localhost:5093/api/Attendance';
 
     records: any[] = [];
     isLoading = true;

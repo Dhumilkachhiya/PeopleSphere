@@ -9,7 +9,7 @@ import { ApiResponse } from '../models/api-response';
 })
 export class ChatService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://localhost:7005/api/Chat';
+  private apiUrl = 'http://localhost:5093/api/Chat';
 
   // Reactive state
   private _messages = signal<ChatMessage[]>([]);

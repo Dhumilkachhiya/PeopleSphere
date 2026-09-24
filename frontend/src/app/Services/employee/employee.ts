@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class Employee {
-  private apiUrl = 'https://localhost:7005/api/Employee'; // Backend API URL
+  private apiUrl = 'http://localhost:5093/api/Employee'; // Backend API URL
 
   constructor(private http: HttpClient) {}
   updateEmployeeImage(employeeId: number, file: File): Observable<any> {

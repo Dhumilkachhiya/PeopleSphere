@@ -21,7 +21,7 @@ export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  private apiUrl = 'https://localhost:7005/api/Account';
+  private apiUrl = 'http://localhost:5093/api/Account';
   private TOKEN_KEY = 'auth_token';
   private ROLES_KEY = 'auth_roles';
   private USER_ID_KEY = 'auth_user_id';

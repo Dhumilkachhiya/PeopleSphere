@@ -25,7 +25,7 @@ export interface ESSTrainingRequestCreate {
 })
 export class ESSService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://localhost:7005/api/ESS';
+  private apiUrl = 'http://localhost:5093/api/ESS';
 
   // Profile endpoints
   getProfile(): Observable<ApiResponse<ESSProfile>> {
@@ -70,7 +70,7 @@ export class ESSService {
 
   // Get payslip PDF download URL
   getPayslipPdfUrl(payslipId: number): string {
-    return `https://localhost:7005/api/payslips/${payslipId}/export/pdf`;
+    return `http://localhost:5093/api/payslips/${payslipId}/export/pdf`;
   }
 
   // Training endpoints

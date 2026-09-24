@@ -264,7 +264,7 @@ export class EssLeaveRequestsComponent implements OnInit {
     }
 
     // Call the delete API endpoint
-    this.http.delete<ApiResponse<void>>(`https://localhost:7005/api/LeaveRequest/${requestId}`).subscribe({
+    this.http.delete<ApiResponse<void>>(`http://localhost:5093/api/LeaveRequest/${requestId}`).subscribe({
       next: (response) => {
         if (!response.hasError) {
           this.toastService.success('Leave request deleted successfully');
