@@ -9,7 +9,7 @@ import { LeaveRequest as LeaveRequestModel, CreateLeaveRequest, UpdateLeaveReque
 })
 export class LeaveRequest {
   private http = inject(HttpClient);
-  private apiUrl = 'https://localhost:7005/api/LeaveRequest';
+  private apiUrl = 'http://localhost:5093/api/LeaveRequest';
 
   getEmployeeLeaveRequests(id: number): Observable<ApiResponse<LeaveRequestModel[]>> {
     return this.http.get<ApiResponse<LeaveRequestModel[]>>(`${this.apiUrl}/employee/${id}`);

@@ -9,7 +9,7 @@ import { LeaveApproval, LeaveApprovalAction } from '../models/leaveApproval';
 })
 export class LeaveApprovalService {
     private http = inject(HttpClient);
-    private apiUrl = 'https://localhost:7005/api/LeaveApproval';
+    private apiUrl = 'http://localhost:5093/api/LeaveApproval';
 
     approve(action: LeaveApprovalAction): Observable<ApiResponse<boolean>> {
         return this.http.post<ApiResponse<boolean>>(`${this.apiUrl}/approve`, action);

@@ -20,7 +20,7 @@ import {
 })
 export class ReportingService {
     private http = inject(HttpClient);
-    private apiUrl = 'https://localhost:7005/api/Reporting';
+    private apiUrl = 'http://localhost:5093/api/Reporting';
 
     // Employee Metrics
     getTotalEmployees(): Observable<number> {

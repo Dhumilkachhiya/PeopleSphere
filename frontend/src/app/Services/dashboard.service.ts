@@ -42,7 +42,7 @@ export interface LeaveStatusSummary {
 })
 export class DashboardService {
     private http = inject(HttpClient);
-    private apiUrl = 'https://localhost:7005/api';
+    private apiUrl = 'http://localhost:5093/api';
 
     getDashboardStats(): Observable<ApiResponse<DashboardStats>> {
         return this.http.get<ApiResponse<DashboardStats>>(

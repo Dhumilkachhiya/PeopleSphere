@@ -9,7 +9,7 @@ import { LeaveBalance as LeaveBalanceModel } from '../../models/leaveBalance';
 })
 export class LeaveBalance {
   private http = inject(HttpClient);
-  private apiUrl = 'https://localhost:7005/api/LeaveBalance';
+  private apiUrl = 'http://localhost:5093/api/LeaveBalance';
 
   getLeaveBalances(id: number): Observable<ApiResponse<LeaveBalanceModel[]>> {
     return this.http.get<ApiResponse<LeaveBalanceModel[]>>(`${this.apiUrl}/employee-currentyear-leavebalance/${id}`);

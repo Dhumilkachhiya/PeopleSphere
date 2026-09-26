@@ -8,7 +8,7 @@ import { LeaveType as LeaveTypeModel } from '../../models/leaveType';
   providedIn: 'root',
 })
 export class LeaveType {
-  private apiUrl = 'https://localhost:7005/api/LeaveType'; // Backend API URL
+  private apiUrl = 'http://localhost:5093/api/LeaveType'; // Backend API URL
   //private apiUrl = 'http://localhost:5093/api/Employee'; // Backend API URL
 
   constructor(private http: HttpClient) { }

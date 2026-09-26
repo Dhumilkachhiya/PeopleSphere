@@ -14,7 +14,7 @@ Chart.register(...registerables);
 })
 export class DashboardComponent implements OnInit {
   private http = inject(HttpClient);
-  private apiUrl = 'https://localhost:7005/api/Reporting';
+  private apiUrl = 'http://localhost:5093/api/Reporting';
 
   // Current date info
   currentYear = new Date().getFullYear();
