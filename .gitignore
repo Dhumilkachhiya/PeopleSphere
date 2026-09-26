@@ -121,8 +121,11 @@ lerna-debug.log*
 *.ldf
 *.ndf
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
+.dataprotection-keys/
 
 # User-specific files
 *.rsuser
