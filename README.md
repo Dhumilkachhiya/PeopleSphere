@@ -1,6 +1,6 @@
-# 🏢 HR Management System
+# 🏢 PeopleSphere
 
-A comprehensive, full-stack Human Resource Management System built with modern technologies. This enterprise-grade application provides complete HR functionality including employee management, payroll processing, leave management, recruitment, performance reviews, and more.
+A comprehensive, full-stack Human Resource Management System (PeopleSphere) built with modern technologies. This enterprise-grade application provides complete HR functionality including employee management, payroll processing, leave management, recruitment, performance reviews, and more.
 
 ![Angular](https://img.shields.io/badge/Angular-20-red?logo=angular)
 ![.NET](https://img.shields.io/badge/.NET-8.0-purple?logo=dotnet)
@@ -9,7 +9,7 @@ A comprehensive, full-stack Human Resource Management System built with modern t
 
 ## 📋 Project Overview
 
-This HR Management System is a full-stack web application that provides a complete solution for managing human resources, including employee management, attendance tracking, leave management, payroll processing, performance management, recruitment, and training. The system follows industry best practices with a clean architecture approach on the backend and a modern, responsive Angular frontend.
+This PeopleSphere HR Management System is a full-stack web application that provides a complete solution for managing human resources, including employee management, attendance tracking, leave management, payroll processing, performance management, recruitment, and training. The system follows industry best practices with a clean architecture approach on the backend and a modern, responsive Angular frontend.
 
 ## ✨ Features
 
