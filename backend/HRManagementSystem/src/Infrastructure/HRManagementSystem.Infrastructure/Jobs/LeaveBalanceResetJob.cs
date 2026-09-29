@@ -167,7 +167,7 @@ public class LeaveBalanceResetJob(
         <p>All employees have been notified about their new leave balances.</p>
     </div>
     <div class='footer'>
-        <p>This is an automated message from the HR Management System.</p>
+        <p>This is an automated message from PeopleSphere.</p>
     </div>
 </body>
 </html>";

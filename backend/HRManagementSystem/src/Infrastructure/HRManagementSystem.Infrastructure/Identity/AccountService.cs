@@ -97,7 +97,7 @@ public class AccountService(
                 await _notificationService.CreateNotificationAsync(new CreateNotificationDto
                 {
                     RecipientUserId = user.Id.ToString(),
-                    Title = "Welcome to HR Management System",
+                    Title = "Welcome to PeopleSphere",
                     Message = $"Welcome {employee.FirstName} {employee.LastName}! Your account has been successfully created.",
                     Type = NotificationType.Success,
                     Category = NotificationCategory.EmployeeRegistration,

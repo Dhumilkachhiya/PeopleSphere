@@ -173,7 +173,7 @@ public class AttendanceReminderJob(
         <p>Please follow up with these employees as needed.</p>
     </div>
     <div class='footer'>
-        <p>This is an automated message from the HR Management System.</p>
+        <p>This is an automated message from PeopleSphere.</p>
     </div>
 </body>
 </html>";
@@ -223,7 +223,7 @@ public class AttendanceReminderJob(
             EmailDto emailDto = new()
             {
                 To = employee.Email,
-                Subject = "⏰ Daily Check-In Reminder - HR Management System",
+                Subject = "⏰ Daily Check-In Reminder - PeopleSphere",
                 Body = GenerateCheckInEmailBody(employee),
                 IsHtml = true
             };
@@ -265,7 +265,7 @@ public class AttendanceReminderJob(
             EmailDto emailDto = new()
             {
                 To = employee.Email,
-                Subject = "🚪 Daily Check-Out Reminder - HR Management System",
+                Subject = "🚪 Daily Check-Out Reminder - PeopleSphere",
                 Body = GenerateCheckOutEmailBody(employee),
                 IsHtml = true
             };
@@ -302,12 +302,12 @@ public class AttendanceReminderJob(
     <div class='content'>
         <p>Good morning, <strong>{employee.FirstName}</strong>!</p>
         <p>This is a friendly reminder to check in for today, <strong>{DateTime.Today:dddd, MMMM dd, yyyy}</strong>.</p>
-        <p>Please use the HR Management System to record your attendance.</p>
+        <p>Please use PeopleSphere to record your attendance.</p>
         <p>Regular attendance tracking helps maintain accurate records and ensures compliance with company policies.</p>
         <p>Have a productive day! 🌟</p>
     </div>
     <div class='footer'>
-        <p>This is an automated message from the HR Management System.</p>
+        <p>This is an automated message from PeopleSphere.</p>
         <p>If you have already checked in, please disregard this message.</p>
     </div>
 </body>
@@ -334,11 +334,11 @@ public class AttendanceReminderJob(
     <div class='content'>
         <p>Hi <strong>{employee.FirstName}</strong>,</p>
         <p>The workday is coming to an end. This is a friendly reminder to check out before leaving.</p>
-        <p>Please use the HR Management System to record your departure time.</p>
+        <p>Please use PeopleSphere to record your departure time.</p>
         <p>Thank you for your hard work today! See you tomorrow. 👋</p>
     </div>
     <div class='footer'>
-        <p>This is an automated message from the HR Management System.</p>
+        <p>This is an automated message from PeopleSphere.</p>
         <p>If you have already checked out, please disregard this message.</p>
     </div>
 </body>

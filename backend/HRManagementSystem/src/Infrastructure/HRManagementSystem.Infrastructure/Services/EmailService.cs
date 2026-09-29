@@ -94,7 +94,7 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
         var emailDto = new EmailDto
         {
             To = recipientEmail,
-            Subject = "Welcome to HR Management System!",
+            Subject = "Welcome to PeopleSphere!",
             Body = emailBody,
             IsHtml = true
         };
@@ -190,17 +190,17 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
             <body>
                 <div class='container'>
                     <div class='header'>
-                        <h1>Welcome to HR Management System!</h1>
+                        <h1>Welcome to PeopleSphere!</h1>
                     </div>
                     <div class='content'>
                         <p>Dear {recipientName},</p>
-                        <p>Your account has been successfully created in our HR Management System.</p>
+                        <p>Your account has been successfully created in PeopleSphere.</p>
                         <p>You can now access all the features and services available to you.</p>
                         <p>If you have any questions or need assistance, please don't hesitate to contact our HR team.</p>
                         <p>Best regards,<br/>HR Team</p>
                     </div>
                     <div class='footer'>
-                        <p>This is an automated message from HR Management System. Please do not reply to this email.</p>
+                        <p>This is an automated message from PeopleSphere. Please do not reply to this email.</p>
                     </div>
                 </div>
             </body>
@@ -242,7 +242,7 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
                         <p>Best regards,<br/>HR Team</p>
                     </div>
                     <div class='footer'>
-                        <p>This is an automated message from HR Management System. Please do not reply to this email.</p>
+                        <p>This is an automated message from PeopleSphere. Please do not reply to this email.</p>
                     </div>
                 </div>
             </body>
@@ -280,7 +280,7 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
                         <p>Best regards,<br/>HR Team</p>
                     </div>
                     <div class='footer'>
-                        <p>This is an automated message from HR Management System. Please do not reply to this email.</p>
+                        <p>This is an automated message from PeopleSphere. Please do not reply to this email.</p>
                     </div>
                 </div>
             </body>
@@ -325,7 +325,7 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
                         <p>Best regards,<br/>Recruitment Team</p>
                     </div>
                     <div class='footer'>
-                        <p>This is an automated message from HR Management System. Please do not reply to this email.</p>
+                        <p>This is an automated message from PeopleSphere. Please do not reply to this email.</p>
                     </div>
                 </div>
             </body>
@@ -359,12 +359,12 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
                             <p><strong>Pay Period:</strong> {period}</p>
                             <p><strong>Net Salary:</strong> <span class='amount'>${netSalary:N2}</span></p>
                         </div>
-                        <p>Please log in to the HR Management System to view your complete payslip details.</p>
+                        <p>Please log in to PeopleSphere to view your complete payslip details.</p>
                         <p>If you have any questions regarding your payslip, please contact the payroll department.</p>
                         <p>Best regards,<br/>Payroll Team</p>
                     </div>
                     <div class='footer'>
-                        <p>This is an automated message from HR Management System. Please do not reply to this email.</p>
+                        <p>This is an automated message from PeopleSphere. Please do not reply to this email.</p>
                     </div>
                 </div>
             </body>
@@ -416,11 +416,11 @@ public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailSe
                             <p><strong>Last Working Date:</strong> {lastWorkingDate:MMMM dd, yyyy}</p>
                         </div>
                         <p>{statusMessage}</p>
-                        <p>Please log in to the HR Management System for more details.</p>
+                        <p>Please log in to PeopleSphere for more details.</p>
                         <p>Best regards,<br/>HR Team</p>
                     </div>
                     <div class='footer'>
-                        <p>This is an automated message from HR Management System. Please do not reply to this email.</p>
+                        <p>This is an automated message from PeopleSphere. Please do not reply to this email.</p>
                     </div>
                 </div>
             </body>

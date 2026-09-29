@@ -1,4 +1,4 @@
-﻿using QuestPDF.Fluent;
+using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using System.Globalization;
@@ -25,7 +25,7 @@ public class PdfGeneratorService : IPdfGenerator
                     // HEADER
                     col.Item().Column(header =>
                     {
-                        header.Item().Text("HR Management System")
+                        header.Item().Text("PeopleSphere")
                             .FontSize(22).Bold().FontColor(Colors.Blue.Darken2);
                         header.Item().Text($"Payslip for {monthName} {payslip.Year}")
                             .FontSize(20).SemiBold().FontColor(Colors.Blue.Darken3);
@@ -148,7 +148,7 @@ public class PdfGeneratorService : IPdfGenerator
                     col.Item().BorderTop(1).BorderColor(Colors.Grey.Lighten1).PaddingTop(15).Column(footer =>
                     {
                         // Company Name
-                        footer.Item().AlignCenter().Text("HR Management System")
+                        footer.Item().AlignCenter().Text("PeopleSphere")
                             .FontSize(11).Bold().FontColor(Colors.Blue.Darken2);
 
                         footer.Item().Height(8); // Spacer
@@ -159,7 +159,7 @@ public class PdfGeneratorService : IPdfGenerator
                             // Left side - Contact details
                             row.RelativeItem(3).Column(leftCol =>
                             {
-                                leftCol.Item().Text("contact@hrmsystem.com")
+                                leftCol.Item().Text("contact@peoplesphere.com")
                                     .FontSize(9).FontColor(Colors.Grey.Darken1);
 
                                 leftCol.Item().Text("+1 (234) 567-890")
