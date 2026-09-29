@@ -505,6 +505,6 @@ export const routes: Routes = [
   {
     path: '',
     component: LandingPageComponent,
-    title: 'HRM System - Human Resource Management',
+    title: 'PeopleSphere - Human Resource Management',
   },
 ];
